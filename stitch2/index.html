@@ -1,0 +1,3337 @@
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>طبخة | غداء دمشقي منزلي</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet"><link href="https://app-companion-430619.appspot.com/static/cdn/fonts/v1/material-symbols-outlined.css" data-stitch-cdn-href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://app-companion-430619.appspot.com/static/cdn/fonts/v1/material-symbols-outlined.css" data-stitch-cdn-href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><style data-stitch-injected="">
+  /* Hide scrollbars on ALL elements (Webkit) */
+  *::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbars on ALL elements (Firefox) */
+  * {
+    scrollbar-width: none;
+  }
+
+  /* Suppress horizontal overflow and legacy IE/Edge */
+  html, body {
+    overflow-x: clip !important;
+    -ms-overflow-style: none;
+  }
+
+  /* Global text selection highlight color override inside all iframe modes */
+  ::selection {
+    background-color: rgba(96, 86, 240, 0.3) !important;
+    color: inherit !important;
+  }
+  ::-moz-selection {
+    background-color: rgba(96, 86, 240, 0.3) !important;
+    color: inherit !important;
+  }
+
+  /* Suppress browser default focus outlines and box-shadow glows globally */
+  *:focus, *:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+</style><style data-stitch-injected="">
+  /* ─── Animation styles ─── */
+  .stitch-anim-highlight {
+    outline: 2px solid #6056f080;
+    outline-offset: 2px;
+    border-radius: 4px;
+    transition: outline-color 0.4s ease;
+  }
+  .stitch-anim-highlight-fade {
+    outline-color: transparent;
+  }
+  @keyframes stitch-anim-fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes stitch-anim-pure-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  .stitch-anim-fade-in {
+    animation: stitch-anim-fade-in 0.3s ease forwards;
+  }
+
+  /* ─── Drawing rectangle overlay ─── */
+  .stitch-anim-draw-overlay {
+    position: fixed;
+    border: 2px solid #6056f099;
+    border-radius: 6px;
+    pointer-events: none;
+    z-index: 998;
+    clip-path: polygon(
+      0% 0%, 0% 0%,
+      0% 0%, 0% 0%,
+      0% 0%, 0% 0%
+    );
+    animation: stitch-anim-draw-rect 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes stitch-anim-draw-rect {
+    0%   { clip-path: polygon(0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%); }
+    30%  { clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 100% 0%, 0% 0%, 0% 0%); }
+    55%  { clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 100% 100%, 0% 0%, 0% 0%); }
+    80%  { clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 100%, 0% 0%); }
+    100% { clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 0% 0%); }
+  }
+  .stitch-anim-draw-overlay.fading {
+    animation: stitch-anim-border-fade 0.5s ease forwards;
+  }
+  @keyframes stitch-anim-border-fade {
+    to { opacity: 0; }
+  }
+  /* ─── Image reveal crossfade ─── */
+  .stitch-anim-img-dimming {
+    transition: opacity 0.2s ease !important;
+    opacity: 0.15 !important;
+  }
+  .stitch-anim-img-revealing {
+    transition: opacity 0.35s ease !important;
+    opacity: 1 !important;
+  }
+  .stitch-anim-cursor::after {
+    content: '|';
+    font-weight: 100;
+    animation: stitch-anim-blink 0.6s step-end infinite;
+    color: #6056f0B3;
+    margin-left: 1px;
+  }
+  @keyframes stitch-anim-blink {
+    50% { opacity: 0; }
+  }
+
+  /* ─── AI Agent Cursor ─── */
+  #stitch-agent-cursor {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    display: flex;
+    align-items: flex-start;
+    gap: 0px;
+    transition: left 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                top 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.25s ease;
+    opacity: 0;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.18));
+  }
+  #stitch-agent-cursor.working {
+    animation: stitch-anim-wobble 0.8s ease-in-out infinite;
+  }
+  #stitch-agent-cursor.drawing {
+    animation: none;
+    transition: left 0.12s linear, top 0.12s linear, opacity 0.25s ease;
+  }
+  @keyframes stitch-anim-wobble {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25%  { transform: translate(1px, -1px) rotate(2deg); }
+    50%  { transform: translate(-1px, 1px) rotate(-1deg); }
+    75%  { transform: translate(1px, 0px) rotate(1deg); }
+  }
+  #stitch-agent-cursor .cursor-pointer {
+    display: block;
+  }
+  #stitch-agent-cursor .cursor-text,
+  #stitch-agent-cursor .cursor-paint {
+    display: none;
+  }
+  #stitch-agent-cursor.text-mode .cursor-pointer,
+  #stitch-agent-cursor.text-mode .cursor-paint {
+    display: none;
+  }
+  #stitch-agent-cursor.text-mode .cursor-text {
+    display: block;
+  }
+  #stitch-agent-cursor.paint-mode .cursor-pointer,
+  #stitch-agent-cursor.paint-mode .cursor-text {
+    display: none;
+  }
+  #stitch-agent-cursor.paint-mode .cursor-paint {
+    display: block;
+  }
+  #stitch-cursor-label {
+    margin-top: 14px;
+    margin-left: -3px;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15));
+  }
+
+  /* ─── Active Element Indicator (Multi-Select Outline & Aurora Glow) ─── */
+  @keyframes stitch-aurora-sweep {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+  @keyframes stitch-indicator-pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.78;
+    }
+  }
+  .stitch-active-indicator {
+    position: absolute;
+    box-sizing: border-box;
+    border-style: solid;
+    border-color: #6056f0;
+    background: transparent;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .stitch-active-indicator.stitch-aurora,
+  .stitch-active-indicator:not([data-stitch-indicator="pending"]) {
+    border: none !important;
+    border-radius: 4px;
+    background: linear-gradient(
+      135deg,
+      rgba(145, 84, 231, 0.10),
+      rgba(96, 86, 240, 0.08),
+      rgba(64, 217, 198, 0.08),
+      rgba(66, 133, 244, 0.10)
+    );
+    box-shadow: 0 2px 12px rgba(96, 86, 240, 0.22);
+    animation: stitch-indicator-pulse 3s ease-in-out infinite;
+    pointer-events: auto;
+    cursor: not-allowed;
+    z-index: 3;
+  }
+  .stitch-active-indicator.stitch-aurora::before,
+  .stitch-active-indicator.stitch-aurora::after,
+  .stitch-active-indicator:not([data-stitch-indicator="pending"])::before,
+  .stitch-active-indicator:not([data-stitch-indicator="pending"])::after {
+    content: '';
+    position: absolute;
+    border-radius: inherit;
+    background: linear-gradient(
+      120deg,
+      #9154E7 0%,
+      #6056F0 25%,
+      #40D9C6 50%,
+      #4285F4 75%,
+      #9154E7 100%
+    );
+    background-size: 300% 300%;
+    animation: stitch-aurora-sweep 4s linear infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .stitch-active-indicator.stitch-aurora::before,
+  .stitch-active-indicator:not([data-stitch-indicator="pending"])::before {
+    inset: 0;
+    padding: 2px;
+  }
+  .stitch-active-indicator.stitch-aurora::after,
+  .stitch-active-indicator:not([data-stitch-indicator="pending"])::after {
+    inset: -3px;
+    padding: 3px;
+    filter: blur(6px);
+    opacity: 0.55;
+  }
+</style><style data-stitch-cursor=""></style><style data-stitch-scroll-lock=""></style><style data-stitch-injected="">*:not([data-stitch-injected]):not([data-stitch-injected] *):not([class*="stitch-anim-"]):not([class*="stitch-scan-"]),*:not([data-stitch-injected]):not([data-stitch-injected] *):not([class*="stitch-anim-"]):not([class*="stitch-scan-"])::before,*:not([data-stitch-injected]):not([data-stitch-injected] *):not([class*="stitch-anim-"]):not([class*="stitch-scan-"])::after{transition:none!important;animation:none!important}</style><style data-stitch-injected="">*:focus,*:focus-visible{outline:none!important;box-shadow:none!important}::selection{background-color:rgba(96, 86, 240, 0.3)!important;color:inherit!important}::-moz-selection{background-color:rgba(96, 86, 240, 0.3)!important;color:inherit!important}*{user-select:none!important;-webkit-user-select:none!important}.cursor-text,[contenteditable="true"]{cursor:text}[contenteditable="true"]:focus,input:focus,textarea:focus{user-select:text!important;-webkit-user-select:text!important;cursor:text!important}img{-webkit-user-drag:none!important;user-drag:none!important}@keyframes stitch-scan-flash{0%{outline:3px solid rgba(96, 86, 240, 0.9);outline-offset:-1px}60%{outline:3px solid rgba(96, 86, 240, 0.9);outline-offset:-1px}100%{outline:3px solid rgba(96, 86, 240, 0);outline-offset:4px}}@keyframes stitch-scan-flash-img{0%{outline:3px solid rgba(96, 86, 240, 0.9);outline-offset:-1px}60%{outline:3px solid rgba(96, 86, 240, 0.9);outline-offset:-1px}100%{outline:3px solid rgba(96, 86, 240, 0);outline-offset:4px}}.stitch-scan-entry{animation:stitch-scan-flash 1.5s ease-out forwards}.stitch-scan-entry-img{animation:stitch-scan-flash-img 1.5s ease-out forwards}</style><style>/*! tailwindcss v3.4.18 | MIT License | https://tailwindcss.com */
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}/*
+! tailwindcss v3.4.18 | MIT License | https://tailwindcss.com
+*//*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: #e5e7eb; /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  tab-size: 4; /* 3 */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* 4 */
+  font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0; /* 1 */
+  line-height: inherit; /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+          text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}.fixed {
+  position: fixed;
+}.absolute {
+  position: absolute;
+}.relative {
+  position: relative;
+}.inset-x-0 {
+  left: 0px;
+  right: 0px;
+}.bottom-6 {
+  bottom: 1.5rem;
+}.left-6 {
+  left: 1.5rem;
+}.top-0 {
+  top: 0px;
+}.z-50 {
+  z-index: 50;
+}.mx-2 {
+  margin-left: 0.5rem;
+  margin-right: 0.5rem;
+}.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}.mb-1 {
+  margin-bottom: 0.25rem;
+}.mb-10 {
+  margin-bottom: 2.5rem;
+}.mb-12 {
+  margin-bottom: 3rem;
+}.mb-14 {
+  margin-bottom: 3.5rem;
+}.mb-16 {
+  margin-bottom: 4rem;
+}.mb-2 {
+  margin-bottom: 0.5rem;
+}.mb-3 {
+  margin-bottom: 0.75rem;
+}.mb-4 {
+  margin-bottom: 1rem;
+}.mb-6 {
+  margin-bottom: 1.5rem;
+}.mt-0\.5 {
+  margin-top: 0.125rem;
+}.mt-1 {
+  margin-top: 0.25rem;
+}.mt-2 {
+  margin-top: 0.5rem;
+}.mt-3 {
+  margin-top: 0.75rem;
+}.mt-4 {
+  margin-top: 1rem;
+}.mt-6 {
+  margin-top: 1.5rem;
+}.mt-8 {
+  margin-top: 2rem;
+}.block {
+  display: block;
+}.inline-block {
+  display: inline-block;
+}.flex {
+  display: flex;
+}.inline-flex {
+  display: inline-flex;
+}.grid {
+  display: grid;
+}.hidden {
+  display: none;
+}.h-1\.5 {
+  height: 0.375rem;
+}.h-12 {
+  height: 3rem;
+}.h-2 {
+  height: 0.5rem;
+}.h-20 {
+  height: 5rem;
+}.h-3 {
+  height: 0.75rem;
+}.h-52 {
+  height: 13rem;
+}.h-8 {
+  height: 2rem;
+}.h-80 {
+  height: 20rem;
+}.h-\[360px\] {
+  height: 360px;
+}.h-\[3px\] {
+  height: 3px;
+}.h-full {
+  height: 100%;
+}.h-px {
+  height: 1px;
+}.w-1\.5 {
+  width: 0.375rem;
+}.w-12 {
+  width: 3rem;
+}.w-2 {
+  width: 0.5rem;
+}.w-3 {
+  width: 0.75rem;
+}.w-44 {
+  width: 11rem;
+}.w-8 {
+  width: 2rem;
+}.w-full {
+  width: 100%;
+}.max-w-\[1200px\] {
+  max-width: 1200px;
+}.max-w-\[760px\] {
+  max-width: 760px;
+}.max-w-\[800px\] {
+  max-width: 800px;
+}.max-w-\[840px\] {
+  max-width: 840px;
+}.max-w-\[960px\] {
+  max-width: 960px;
+}.max-w-md {
+  max-width: 28rem;
+}.max-w-sm {
+  max-width: 24rem;
+}.max-w-xl {
+  max-width: 36rem;
+}.shrink-0 {
+  flex-shrink: 0;
+}@keyframes pulse {
+
+  50% {
+    opacity: .5;
+  }
+}.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}.cursor-pointer {
+  cursor: pointer;
+}.cursor-text {
+  cursor: text;
+}.select-all {
+  -webkit-user-select: all;
+          user-select: all;
+}.list-none {
+  list-style-type: none;
+}.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}.flex-col {
+  flex-direction: column;
+}.flex-wrap {
+  flex-wrap: wrap;
+}.items-start {
+  align-items: flex-start;
+}.items-end {
+  align-items: flex-end;
+}.items-center {
+  align-items: center;
+}.items-baseline {
+  align-items: baseline;
+}.justify-center {
+  justify-content: center;
+}.justify-between {
+  justify-content: space-between;
+}.gap-1 {
+  gap: 0.25rem;
+}.gap-1\.5 {
+  gap: 0.375rem;
+}.gap-2 {
+  gap: 0.5rem;
+}.gap-3 {
+  gap: 0.75rem;
+}.gap-4 {
+  gap: 1rem;
+}.gap-5 {
+  gap: 1.25rem;
+}.gap-6 {
+  gap: 1.5rem;
+}.gap-8 {
+  gap: 2rem;
+}.gap-space-lg {
+  gap: 1.5rem;
+}.gap-space-md {
+  gap: 1rem;
+}.gap-space-sm {
+  gap: 0.5rem;
+}.gap-space-xs {
+  gap: 0.25rem;
+}.gap-x-12 {
+  column-gap: 3rem;
+}.gap-y-6 {
+  row-gap: 1.5rem;
+}.divide-y > :not([hidden]) ~ :not([hidden]) {
+  --tw-divide-y-reverse: 0;
+  border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
+  border-bottom-width: calc(1px * var(--tw-divide-y-reverse));
+}.divide-outline-variant\/20 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgb(195 200 191 / 0.2);
+}.overflow-hidden {
+  overflow: hidden;
+}.rounded-2xl {
+  border-radius: 1rem;
+}.rounded-full {
+  border-radius: 9999px;
+}.rounded-lg {
+  border-radius: 0.5rem;
+}.rounded-xl {
+  border-radius: 0.75rem;
+}.rounded-b-2xl {
+  border-bottom-right-radius: 1rem;
+  border-bottom-left-radius: 1rem;
+}.rounded-b-xl {
+  border-bottom-right-radius: 0.75rem;
+  border-bottom-left-radius: 0.75rem;
+}.rounded-t-full {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+}.border {
+  border-width: 1px;
+}.border-y {
+  border-top-width: 1px;
+  border-bottom-width: 1px;
+}.border-b {
+  border-bottom-width: 1px;
+}.border-r-2 {
+  border-right-width: 2px;
+}.border-t {
+  border-top-width: 1px;
+}.border-t-2 {
+  border-top-width: 2px;
+}.border-outline-variant {
+  --tw-border-opacity: 1;
+  border-color: rgb(195 200 191 / var(--tw-border-opacity, 1));
+}.border-outline-variant\/20 {
+  border-color: rgb(195 200 191 / 0.2);
+}.border-outline-variant\/30 {
+  border-color: rgb(195 200 191 / 0.3);
+}.border-outline-variant\/40 {
+  border-color: rgb(195 200 191 / 0.4);
+}.border-primary {
+  --tw-border-opacity: 1;
+  border-color: rgb(38 66 40 / var(--tw-border-opacity, 1));
+}.border-primary\/20 {
+  border-color: rgb(38 66 40 / 0.2);
+}.bg-outline-variant {
+  --tw-bg-opacity: 1;
+  background-color: rgb(195 200 191 / var(--tw-bg-opacity, 1));
+}.bg-outline-variant\/30 {
+  background-color: rgb(195 200 191 / 0.3);
+}.bg-primary {
+  --tw-bg-opacity: 1;
+  background-color: rgb(38 66 40 / var(--tw-bg-opacity, 1));
+}.bg-primary-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(61 90 62 / var(--tw-bg-opacity, 1));
+}.bg-secondary {
+  --tw-bg-opacity: 1;
+  background-color: rgb(162 62 24 / var(--tw-bg-opacity, 1));
+}.bg-surface {
+  --tw-bg-opacity: 1;
+  background-color: rgb(253 249 243 / var(--tw-bg-opacity, 1));
+}.bg-surface-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(241 237 231 / var(--tw-bg-opacity, 1));
+}.bg-surface-container-high {
+  --tw-bg-opacity: 1;
+  background-color: rgb(235 232 226 / var(--tw-bg-opacity, 1));
+}.bg-surface-container-highest {
+  --tw-bg-opacity: 1;
+  background-color: rgb(230 226 220 / var(--tw-bg-opacity, 1));
+}.bg-surface-container-low {
+  --tw-bg-opacity: 1;
+  background-color: rgb(247 243 237 / var(--tw-bg-opacity, 1));
+}.bg-surface-container\/60 {
+  background-color: rgb(241 237 231 / 0.6);
+}.bg-surface\/90 {
+  background-color: rgb(253 249 243 / 0.9);
+}.bg-repeat-x {
+  background-repeat: repeat-x;
+}.object-cover {
+  object-fit: cover;
+}.p-2 {
+  padding: 0.5rem;
+}.p-3 {
+  padding: 0.75rem;
+}.p-4 {
+  padding: 1rem;
+}.p-6 {
+  padding: 1.5rem;
+}.p-8 {
+  padding: 2rem;
+}.px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}.px-2\.5 {
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+}.px-3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}.px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}.px-7 {
+  padding-left: 1.75rem;
+  padding-right: 1.75rem;
+}.px-8 {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}.px-margin {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}.px-space-md {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}.py-1 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}.py-1\.5 {
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+}.py-16 {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}.py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}.py-2\.5 {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+}.py-20 {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}.py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}.py-3\.5 {
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+}.py-4 {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}.py-5 {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}.py-6 {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}.py-space-xl {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}.pb-1 {
+  padding-bottom: 0.25rem;
+}.pb-16 {
+  padding-bottom: 4rem;
+}.pb-4 {
+  padding-bottom: 1rem;
+}.pb-8 {
+  padding-bottom: 2rem;
+}.pb-space-lg {
+  padding-bottom: 1.5rem;
+}.pr-1 {
+  padding-right: 0.25rem;
+}.pt-1 {
+  padding-top: 0.25rem;
+}.pt-12 {
+  padding-top: 3rem;
+}.pt-2 {
+  padding-top: 0.5rem;
+}.pt-20 {
+  padding-top: 5rem;
+}.pt-3 {
+  padding-top: 0.75rem;
+}.pt-4 {
+  padding-top: 1rem;
+}.pt-5 {
+  padding-top: 1.25rem;
+}.pt-space-md {
+  padding-top: 1rem;
+}.text-center {
+  text-align: center;
+}.font-body-lg {
+  font-family: IBM Plex Sans Arabic;
+}.font-body-md {
+  font-family: IBM Plex Sans Arabic;
+}.font-body-sm {
+  font-family: IBM Plex Sans Arabic;
+}.font-display-lg {
+  font-family: Cairo;
+}.font-headline-lg {
+  font-family: Cairo;
+}.font-headline-md {
+  font-family: Cairo;
+}.font-headline-sm {
+  font-family: Cairo;
+}.font-label-lg {
+  font-family: IBM Plex Sans Arabic;
+}.font-label-md {
+  font-family: IBM Plex Sans Arabic;
+}.font-label-sm {
+  font-family: IBM Plex Sans Arabic;
+}.text-\[16px\] {
+  font-size: 16px;
+}.text-\[18px\] {
+  font-size: 18px;
+}.text-\[22px\] {
+  font-size: 22px;
+}.text-\[24px\] {
+  font-size: 24px;
+}.text-body-lg {
+  font-size: 18px;
+  line-height: 30px;
+  font-weight: 400;
+}.text-body-md {
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+}.text-body-sm {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+}.text-display-lg {
+  font-size: 48px;
+  line-height: 64px;
+  font-weight: 700;
+}.text-display-lg-mobile {
+  font-size: 34px;
+  line-height: 46px;
+  font-weight: 700;
+}.text-headline-lg {
+  font-size: 36px;
+  line-height: 50px;
+  font-weight: 700;
+}.text-headline-lg-mobile {
+  font-size: 28px;
+  line-height: 38px;
+  font-weight: 700;
+}.text-headline-md {
+  font-size: 28px;
+  line-height: 40px;
+  font-weight: 600;
+}.text-headline-sm {
+  font-size: 22px;
+  line-height: 32px;
+  font-weight: 600;
+}.text-label-lg {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}.text-label-md {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}.text-label-sm {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+}.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}.font-bold {
+  font-weight: 700;
+}.font-light {
+  font-weight: 300;
+}.font-medium {
+  font-weight: 500;
+}.font-semibold {
+  font-weight: 600;
+}.leading-none {
+  line-height: 1;
+}.leading-relaxed {
+  line-height: 1.625;
+}.leading-tight {
+  line-height: 1.25;
+}.tracking-normal {
+  letter-spacing: 0em;
+}.tracking-tight {
+  letter-spacing: -0.025em;
+}.tracking-wider {
+  letter-spacing: 0.05em;
+}.tracking-widest {
+  letter-spacing: 0.1em;
+}.text-on-primary {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}.text-on-primary-container {
+  --tw-text-opacity: 1;
+  color: rgb(175 208 173 / var(--tw-text-opacity, 1));
+}.text-on-primary-container\/90 {
+  color: rgb(175 208 173 / 0.9);
+}.text-on-secondary {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}.text-on-surface {
+  --tw-text-opacity: 1;
+  color: rgb(28 28 24 / var(--tw-text-opacity, 1));
+}.text-on-surface-variant {
+  --tw-text-opacity: 1;
+  color: rgb(67 72 65 / var(--tw-text-opacity, 1));
+}.text-on-surface-variant\/70 {
+  color: rgb(67 72 65 / 0.7);
+}.text-outline {
+  --tw-text-opacity: 1;
+  color: rgb(115 121 112 / var(--tw-text-opacity, 1));
+}.text-outline-variant {
+  --tw-text-opacity: 1;
+  color: rgb(195 200 191 / var(--tw-text-opacity, 1));
+}.text-primary {
+  --tw-text-opacity: 1;
+  color: rgb(38 66 40 / var(--tw-text-opacity, 1));
+}.text-secondary {
+  --tw-text-opacity: 1;
+  color: rgb(162 62 24 / var(--tw-text-opacity, 1));
+}.text-surface-bright {
+  --tw-text-opacity: 1;
+  color: rgb(253 249 243 / var(--tw-text-opacity, 1));
+}.text-tertiary {
+  --tw-text-opacity: 1;
+  color: rgb(64 59 50 / var(--tw-text-opacity, 1));
+}.antialiased {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}.shadow-\[0_1px_8px_rgba\(35\2c 32\2c 28\2c 0\.03\)\] {
+  --tw-shadow: 0 1px 8px rgba(35,32,28,0.03);
+  --tw-shadow-colored: 0 1px 8px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}.shadow-\[0_4px_16px_-4px_rgba\(38\2c 66\2c 40\2c 0\.18\)\] {
+  --tw-shadow: 0 4px 16px -4px rgba(38,66,40,0.18);
+  --tw-shadow-colored: 0 4px 16px -4px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}.backdrop-blur-md {
+  --tw-backdrop-blur: blur(12px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}.transition-transform {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}.duration-200 {
+  transition-duration: 200ms;
+}.duration-300 {
+  transition-duration: 300ms;
+}.selection\:bg-secondary\/20 *::selection {
+  background-color: rgb(162 62 24 / 0.2);
+}.selection\:text-secondary *::selection {
+  --tw-text-opacity: 1;
+  color: rgb(162 62 24 / var(--tw-text-opacity, 1));
+}.selection\:bg-secondary\/20::selection {
+  background-color: rgb(162 62 24 / 0.2);
+}.selection\:text-secondary::selection {
+  --tw-text-opacity: 1;
+  color: rgb(162 62 24 / var(--tw-text-opacity, 1));
+}.hover\:bg-on-secondary-container:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(111 32 0 / var(--tw-bg-opacity, 1));
+}.hover\:bg-primary-container:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(61 90 62 / var(--tw-bg-opacity, 1));
+}.hover\:bg-surface-container:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(241 237 231 / var(--tw-bg-opacity, 1));
+}.hover\:bg-surface-variant:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(230 226 220 / var(--tw-bg-opacity, 1));
+}.hover\:text-on-primary-container:hover {
+  --tw-text-opacity: 1;
+  color: rgb(175 208 173 / var(--tw-text-opacity, 1));
+}.hover\:text-on-surface:hover {
+  --tw-text-opacity: 1;
+  color: rgb(28 28 24 / var(--tw-text-opacity, 1));
+}.hover\:text-on-surface-variant:hover {
+  --tw-text-opacity: 1;
+  color: rgb(67 72 65 / var(--tw-text-opacity, 1));
+}.group[open] .group-open\:rotate-180 {
+  --tw-rotate: 180deg;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}.group[open] .group-open\:text-primary {
+  --tw-text-opacity: 1;
+  color: rgb(38 66 40 / var(--tw-text-opacity, 1));
+}.group:hover .group-hover\:scale-125 {
+  --tw-scale-x: 1.25;
+  --tw-scale-y: 1.25;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}@media (min-width: 640px) {
+
+  .sm\:block {
+    display: block;
+  }
+
+  .sm\:w-auto {
+    width: auto;
+  }
+
+  .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sm\:flex-row {
+    flex-direction: row;
+  }
+}@media (min-width: 768px) {
+
+  .md\:bottom-10 {
+    bottom: 2.5rem;
+  }
+
+  .md\:left-10 {
+    left: 2.5rem;
+  }
+
+  .md\:col-span-3 {
+    grid-column: span 3 / span 3;
+  }
+
+  .md\:col-span-4 {
+    grid-column: span 4 / span 4;
+  }
+
+  .md\:col-span-5 {
+    grid-column: span 5 / span 5;
+  }
+
+  .md\:inline {
+    display: inline;
+  }
+
+  .md\:h-64 {
+    height: 16rem;
+  }
+
+  .md\:h-\[520px\] {
+    height: 520px;
+  }
+
+  .md\:w-56 {
+    width: 14rem;
+  }
+
+  .md\:grid-cols-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .md\:flex-row {
+    flex-direction: row;
+  }
+
+  .md\:items-end {
+    align-items: flex-end;
+  }
+
+  .md\:gap-12 {
+    gap: 3rem;
+  }
+
+  .md\:p-10 {
+    padding: 2.5rem;
+  }
+
+  .md\:p-8 {
+    padding: 2rem;
+  }
+
+  .md\:py-24 {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+
+  .md\:py-28 {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+
+  .md\:pb-24 {
+    padding-bottom: 6rem;
+  }
+
+  .md\:pt-20 {
+    padding-top: 5rem;
+  }
+
+  .md\:text-display-lg {
+    font-size: 48px;
+    line-height: 64px;
+    font-weight: 700;
+  }
+
+  .md\:text-headline-lg {
+    font-size: 36px;
+    line-height: 50px;
+    font-weight: 700;
+  }
+}@media (min-width: 1024px) {
+
+  .lg\:col-span-4 {
+    grid-column: span 4 / span 4;
+  }
+
+  .lg\:col-span-8 {
+    grid-column: span 8 / span 8;
+  }
+
+  .lg\:flex {
+    display: flex;
+  }
+
+  .lg\:grid-cols-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .lg\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}</style><style>/*! tailwindcss v3.4.18 | MIT License | https://tailwindcss.com */
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}/*
+! tailwindcss v3.4.18 | MIT License | https://tailwindcss.com
+*//*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: #e5e7eb; /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  tab-size: 4; /* 3 */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* 4 */
+  font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0; /* 1 */
+  line-height: inherit; /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+          text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}.fixed {
+  position: fixed;
+}.absolute {
+  position: absolute;
+}.relative {
+  position: relative;
+}.inset-x-0 {
+  left: 0px;
+  right: 0px;
+}.top-0 {
+  top: 0px;
+}.bottom-6 {
+  bottom: 1.5rem;
+}.left-6 {
+  left: 1.5rem;
+}.z-50 {
+  z-index: 50;
+}.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}.mx-2 {
+  margin-left: 0.5rem;
+  margin-right: 0.5rem;
+}.mb-1 {
+  margin-bottom: 0.25rem;
+}.mb-12 {
+  margin-bottom: 3rem;
+}.mb-6 {
+  margin-bottom: 1.5rem;
+}.mt-4 {
+  margin-top: 1rem;
+}.mt-3 {
+  margin-top: 0.75rem;
+}.mb-4 {
+  margin-bottom: 1rem;
+}.mb-2 {
+  margin-bottom: 0.5rem;
+}.mt-6 {
+  margin-top: 1.5rem;
+}.mb-16 {
+  margin-bottom: 4rem;
+}.mt-2 {
+  margin-top: 0.5rem;
+}.mb-3 {
+  margin-bottom: 0.75rem;
+}.mt-0\.5 {
+  margin-top: 0.125rem;
+}.mt-1 {
+  margin-top: 0.25rem;
+}.mb-14 {
+  margin-bottom: 3.5rem;
+}.mb-10 {
+  margin-bottom: 2.5rem;
+}.mt-8 {
+  margin-top: 2rem;
+}.block {
+  display: block;
+}.inline-block {
+  display: inline-block;
+}.flex {
+  display: flex;
+}.inline-flex {
+  display: inline-flex;
+}.grid {
+  display: grid;
+}.hidden {
+  display: none;
+}.h-1\.5 {
+  height: 0.375rem;
+}.h-2 {
+  height: 0.5rem;
+}.h-20 {
+  height: 5rem;
+}.h-8 {
+  height: 2rem;
+}.h-\[3px\] {
+  height: 3px;
+}.h-\[360px\] {
+  height: 360px;
+}.h-full {
+  height: 100%;
+}.h-52 {
+  height: 13rem;
+}.h-px {
+  height: 1px;
+}.h-80 {
+  height: 20rem;
+}.h-3 {
+  height: 0.75rem;
+}.h-12 {
+  height: 3rem;
+}.w-1\.5 {
+  width: 0.375rem;
+}.w-2 {
+  width: 0.5rem;
+}.w-8 {
+  width: 2rem;
+}.w-full {
+  width: 100%;
+}.w-44 {
+  width: 11rem;
+}.w-3 {
+  width: 0.75rem;
+}.w-12 {
+  width: 3rem;
+}.max-w-\[1200px\] {
+  max-width: 1200px;
+}.max-w-sm {
+  max-width: 24rem;
+}.max-w-\[960px\] {
+  max-width: 960px;
+}.max-w-md {
+  max-width: 28rem;
+}.max-w-xl {
+  max-width: 36rem;
+}.max-w-\[760px\] {
+  max-width: 760px;
+}.max-w-\[800px\] {
+  max-width: 800px;
+}.max-w-\[840px\] {
+  max-width: 840px;
+}.shrink-0 {
+  flex-shrink: 0;
+}@keyframes pulse {
+
+  50% {
+    opacity: .5;
+  }
+}.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}.cursor-pointer {
+  cursor: pointer;
+}.cursor-text {
+  cursor: text;
+}.select-all {
+  -webkit-user-select: all;
+          user-select: all;
+}.list-none {
+  list-style-type: none;
+}.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}.flex-col {
+  flex-direction: column;
+}.flex-wrap {
+  flex-wrap: wrap;
+}.items-start {
+  align-items: flex-start;
+}.items-end {
+  align-items: flex-end;
+}.items-center {
+  align-items: center;
+}.items-baseline {
+  align-items: baseline;
+}.justify-center {
+  justify-content: center;
+}.justify-between {
+  justify-content: space-between;
+}.gap-1 {
+  gap: 0.25rem;
+}.gap-1\.5 {
+  gap: 0.375rem;
+}.gap-space-lg {
+  gap: 1.5rem;
+}.gap-space-md {
+  gap: 1rem;
+}.gap-space-sm {
+  gap: 0.5rem;
+}.gap-space-xs {
+  gap: 0.25rem;
+}.gap-2 {
+  gap: 0.5rem;
+}.gap-8 {
+  gap: 2rem;
+}.gap-4 {
+  gap: 1rem;
+}.gap-5 {
+  gap: 1.25rem;
+}.gap-3 {
+  gap: 0.75rem;
+}.gap-6 {
+  gap: 1.5rem;
+}.gap-x-12 {
+  column-gap: 3rem;
+}.gap-y-6 {
+  row-gap: 1.5rem;
+}.divide-y > :not([hidden]) ~ :not([hidden]) {
+  --tw-divide-y-reverse: 0;
+  border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
+  border-bottom-width: calc(1px * var(--tw-divide-y-reverse));
+}.divide-outline-variant\/20 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgb(195 200 191 / 0.2);
+}.overflow-hidden {
+  overflow: hidden;
+}.rounded-full {
+  border-radius: 9999px;
+}.rounded-lg {
+  border-radius: 0.5rem;
+}.rounded-2xl {
+  border-radius: 1rem;
+}.rounded-xl {
+  border-radius: 0.75rem;
+}.rounded-b-2xl {
+  border-bottom-right-radius: 1rem;
+  border-bottom-left-radius: 1rem;
+}.rounded-t-full {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+}.rounded-b-xl {
+  border-bottom-right-radius: 0.75rem;
+  border-bottom-left-radius: 0.75rem;
+}.border {
+  border-width: 1px;
+}.border-y {
+  border-top-width: 1px;
+  border-bottom-width: 1px;
+}.border-b {
+  border-bottom-width: 1px;
+}.border-t {
+  border-top-width: 1px;
+}.border-r-2 {
+  border-right-width: 2px;
+}.border-t-2 {
+  border-top-width: 2px;
+}.border-outline-variant\/20 {
+  border-color: rgb(195 200 191 / 0.2);
+}.border-outline-variant\/30 {
+  border-color: rgb(195 200 191 / 0.3);
+}.border-outline-variant {
+  --tw-border-opacity: 1;
+  border-color: rgb(195 200 191 / var(--tw-border-opacity, 1));
+}.border-primary {
+  --tw-border-opacity: 1;
+  border-color: rgb(38 66 40 / var(--tw-border-opacity, 1));
+}.border-outline-variant\/40 {
+  border-color: rgb(195 200 191 / 0.4);
+}.border-primary\/20 {
+  border-color: rgb(38 66 40 / 0.2);
+}.bg-primary {
+  --tw-bg-opacity: 1;
+  background-color: rgb(38 66 40 / var(--tw-bg-opacity, 1));
+}.bg-secondary {
+  --tw-bg-opacity: 1;
+  background-color: rgb(162 62 24 / var(--tw-bg-opacity, 1));
+}.bg-surface {
+  --tw-bg-opacity: 1;
+  background-color: rgb(253 249 243 / var(--tw-bg-opacity, 1));
+}.bg-surface-container-low {
+  --tw-bg-opacity: 1;
+  background-color: rgb(247 243 237 / var(--tw-bg-opacity, 1));
+}.bg-surface-container\/60 {
+  background-color: rgb(241 237 231 / 0.6);
+}.bg-surface\/90 {
+  background-color: rgb(253 249 243 / 0.9);
+}.bg-surface-container-high {
+  --tw-bg-opacity: 1;
+  background-color: rgb(235 232 226 / var(--tw-bg-opacity, 1));
+}.bg-surface-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(241 237 231 / var(--tw-bg-opacity, 1));
+}.bg-outline-variant\/30 {
+  background-color: rgb(195 200 191 / 0.3);
+}.bg-outline-variant {
+  --tw-bg-opacity: 1;
+  background-color: rgb(195 200 191 / var(--tw-bg-opacity, 1));
+}.bg-primary-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(61 90 62 / var(--tw-bg-opacity, 1));
+}.bg-surface-container-highest {
+  --tw-bg-opacity: 1;
+  background-color: rgb(230 226 220 / var(--tw-bg-opacity, 1));
+}.bg-repeat-x {
+  background-repeat: repeat-x;
+}.object-cover {
+  object-fit: cover;
+}.p-2 {
+  padding: 0.5rem;
+}.p-4 {
+  padding: 1rem;
+}.p-3 {
+  padding: 0.75rem;
+}.p-6 {
+  padding: 1.5rem;
+}.p-8 {
+  padding: 2rem;
+}.px-2\.5 {
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+}.px-3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}.px-margin {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}.px-space-md {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}.py-1\.5 {
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+}.py-2\.5 {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+}.py-space-xl {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}.px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}.px-7 {
+  padding-left: 1.75rem;
+  padding-right: 1.75rem;
+}.py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}.py-16 {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}.py-1 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}.py-4 {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}.py-6 {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}.py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}.px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}.py-3\.5 {
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+}.py-5 {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}.py-20 {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}.px-8 {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}.pb-space-lg {
+  padding-bottom: 1.5rem;
+}.pt-2 {
+  padding-top: 0.5rem;
+}.pt-20 {
+  padding-top: 5rem;
+}.pt-space-md {
+  padding-top: 1rem;
+}.pb-16 {
+  padding-bottom: 4rem;
+}.pt-12 {
+  padding-top: 3rem;
+}.pt-1 {
+  padding-top: 0.25rem;
+}.pb-1 {
+  padding-bottom: 0.25rem;
+}.pb-4 {
+  padding-bottom: 1rem;
+}.pt-3 {
+  padding-top: 0.75rem;
+}.pt-5 {
+  padding-top: 1.25rem;
+}.pr-1 {
+  padding-right: 0.25rem;
+}.pt-4 {
+  padding-top: 1rem;
+}.pb-8 {
+  padding-bottom: 2rem;
+}.text-center {
+  text-align: center;
+}.font-body-md {
+  font-family: IBM Plex Sans Arabic;
+}.font-body-sm {
+  font-family: IBM Plex Sans Arabic;
+}.font-headline-md {
+  font-family: Cairo;
+}.font-headline-sm {
+  font-family: Cairo;
+}.font-label-md {
+  font-family: IBM Plex Sans Arabic;
+}.font-label-sm {
+  font-family: IBM Plex Sans Arabic;
+}.font-body-lg {
+  font-family: IBM Plex Sans Arabic;
+}.font-display-lg {
+  font-family: Cairo;
+}.font-label-lg {
+  font-family: IBM Plex Sans Arabic;
+}.font-headline-lg {
+  font-family: Cairo;
+}.text-\[18px\] {
+  font-size: 18px;
+}.text-body-md {
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+}.text-body-sm {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+}.text-headline-md {
+  font-size: 28px;
+  line-height: 40px;
+  font-weight: 600;
+}.text-headline-sm {
+  font-size: 22px;
+  line-height: 32px;
+  font-weight: 600;
+}.text-label-md {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}.text-label-sm {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+}.text-body-lg {
+  font-size: 18px;
+  line-height: 30px;
+  font-weight: 400;
+}.text-display-lg-mobile {
+  font-size: 34px;
+  line-height: 46px;
+  font-weight: 700;
+}.text-label-lg {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}.text-headline-lg-mobile {
+  font-size: 28px;
+  line-height: 38px;
+  font-weight: 700;
+}.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}.text-headline-lg {
+  font-size: 36px;
+  line-height: 50px;
+  font-weight: 700;
+}.text-display-lg {
+  font-size: 48px;
+  line-height: 64px;
+  font-weight: 700;
+}.text-\[22px\] {
+  font-size: 22px;
+}.text-\[16px\] {
+  font-size: 16px;
+}.text-\[24px\] {
+  font-size: 24px;
+}.font-bold {
+  font-weight: 700;
+}.font-semibold {
+  font-weight: 600;
+}.font-light {
+  font-weight: 300;
+}.font-medium {
+  font-weight: 500;
+}.leading-relaxed {
+  line-height: 1.625;
+}.leading-tight {
+  line-height: 1.25;
+}.leading-none {
+  line-height: 1;
+}.tracking-normal {
+  letter-spacing: 0em;
+}.tracking-wider {
+  letter-spacing: 0.05em;
+}.tracking-tight {
+  letter-spacing: -0.025em;
+}.tracking-widest {
+  letter-spacing: 0.1em;
+}.text-on-primary {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}.text-on-surface {
+  --tw-text-opacity: 1;
+  color: rgb(28 28 24 / var(--tw-text-opacity, 1));
+}.text-on-surface-variant {
+  --tw-text-opacity: 1;
+  color: rgb(67 72 65 / var(--tw-text-opacity, 1));
+}.text-outline {
+  --tw-text-opacity: 1;
+  color: rgb(115 121 112 / var(--tw-text-opacity, 1));
+}.text-primary {
+  --tw-text-opacity: 1;
+  color: rgb(38 66 40 / var(--tw-text-opacity, 1));
+}.text-secondary {
+  --tw-text-opacity: 1;
+  color: rgb(162 62 24 / var(--tw-text-opacity, 1));
+}.text-outline-variant {
+  --tw-text-opacity: 1;
+  color: rgb(195 200 191 / var(--tw-text-opacity, 1));
+}.text-tertiary {
+  --tw-text-opacity: 1;
+  color: rgb(64 59 50 / var(--tw-text-opacity, 1));
+}.text-on-primary-container {
+  --tw-text-opacity: 1;
+  color: rgb(175 208 173 / var(--tw-text-opacity, 1));
+}.text-surface-bright {
+  --tw-text-opacity: 1;
+  color: rgb(253 249 243 / var(--tw-text-opacity, 1));
+}.text-on-primary-container\/90 {
+  color: rgb(175 208 173 / 0.9);
+}.text-on-secondary {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}.text-on-surface-variant\/70 {
+  color: rgb(67 72 65 / 0.7);
+}.antialiased {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}.shadow-\[0_1px_8px_rgba\(35\2c 32\2c 28\2c 0\.03\)\] {
+  --tw-shadow: 0 1px 8px rgba(35,32,28,0.03);
+  --tw-shadow-colored: 0 1px 8px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}.shadow-\[0_4px_16px_-4px_rgba\(38\2c 66\2c 40\2c 0\.18\)\] {
+  --tw-shadow: 0 4px 16px -4px rgba(38,66,40,0.18);
+  --tw-shadow-colored: 0 4px 16px -4px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}.backdrop-blur-md {
+  --tw-backdrop-blur: blur(12px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}.transition-transform {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}.duration-200 {
+  transition-duration: 200ms;
+}.duration-300 {
+  transition-duration: 300ms;
+}.selection\:bg-secondary\/20 *::selection {
+  background-color: rgb(162 62 24 / 0.2);
+}.selection\:text-secondary *::selection {
+  --tw-text-opacity: 1;
+  color: rgb(162 62 24 / var(--tw-text-opacity, 1));
+}.selection\:bg-secondary\/20::selection {
+  background-color: rgb(162 62 24 / 0.2);
+}.selection\:text-secondary::selection {
+  --tw-text-opacity: 1;
+  color: rgb(162 62 24 / var(--tw-text-opacity, 1));
+}.hover\:bg-primary-container:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(61 90 62 / var(--tw-bg-opacity, 1));
+}.hover\:bg-surface-container:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(241 237 231 / var(--tw-bg-opacity, 1));
+}.hover\:bg-on-secondary-container:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(111 32 0 / var(--tw-bg-opacity, 1));
+}.hover\:bg-surface-variant:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(230 226 220 / var(--tw-bg-opacity, 1));
+}.hover\:text-on-primary-container:hover {
+  --tw-text-opacity: 1;
+  color: rgb(175 208 173 / var(--tw-text-opacity, 1));
+}.hover\:text-on-surface:hover {
+  --tw-text-opacity: 1;
+  color: rgb(28 28 24 / var(--tw-text-opacity, 1));
+}.hover\:text-on-surface-variant:hover {
+  --tw-text-opacity: 1;
+  color: rgb(67 72 65 / var(--tw-text-opacity, 1));
+}.group[open] .group-open\:rotate-180 {
+  --tw-rotate: 180deg;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}.group[open] .group-open\:text-primary {
+  --tw-text-opacity: 1;
+  color: rgb(38 66 40 / var(--tw-text-opacity, 1));
+}.group:hover .group-hover\:scale-125 {
+  --tw-scale-x: 1.25;
+  --tw-scale-y: 1.25;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}@media (min-width: 640px) {
+
+  .sm\:block {
+    display: block;
+  }
+
+  .sm\:w-auto {
+    width: auto;
+  }
+
+  .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sm\:flex-row {
+    flex-direction: row;
+  }
+}@media (min-width: 768px) {
+
+  .md\:bottom-10 {
+    bottom: 2.5rem;
+  }
+
+  .md\:left-10 {
+    left: 2.5rem;
+  }
+
+  .md\:col-span-3 {
+    grid-column: span 3 / span 3;
+  }
+
+  .md\:col-span-4 {
+    grid-column: span 4 / span 4;
+  }
+
+  .md\:col-span-5 {
+    grid-column: span 5 / span 5;
+  }
+
+  .md\:inline {
+    display: inline;
+  }
+
+  .md\:h-\[520px\] {
+    height: 520px;
+  }
+
+  .md\:h-64 {
+    height: 16rem;
+  }
+
+  .md\:w-56 {
+    width: 14rem;
+  }
+
+  .md\:grid-cols-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .md\:flex-row {
+    flex-direction: row;
+  }
+
+  .md\:items-end {
+    align-items: flex-end;
+  }
+
+  .md\:gap-12 {
+    gap: 3rem;
+  }
+
+  .md\:p-8 {
+    padding: 2rem;
+  }
+
+  .md\:p-10 {
+    padding: 2.5rem;
+  }
+
+  .md\:py-24 {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+
+  .md\:py-28 {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+
+  .md\:pb-24 {
+    padding-bottom: 6rem;
+  }
+
+  .md\:pt-20 {
+    padding-top: 5rem;
+  }
+
+  .md\:text-display-lg {
+    font-size: 48px;
+    line-height: 64px;
+    font-weight: 700;
+  }
+
+  .md\:text-headline-lg {
+    font-size: 36px;
+    line-height: 50px;
+    font-weight: 700;
+  }
+}@media (min-width: 1024px) {
+
+  .lg\:col-span-4 {
+    grid-column: span 4 / span 4;
+  }
+
+  .lg\:col-span-8 {
+    grid-column: span 8 / span 8;
+  }
+
+  .lg\:flex {
+    display: flex;
+  }
+
+  .lg\:grid-cols-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .lg\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}</style></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-secondary/20 selection:text-secondary"><header class="fixed top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 shadow-[0_1px_8px_rgba(35,32,28,0.03)]"><div class="h-20 max-w-[1200px] mx-auto px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a class="flex items-baseline gap-1 group" data-path="al-fikra" href="#"><span class="font-headline-md text-headline-md text-on-surface tracking-normal font-bold">طبخة</span><span class="inline-block w-2 h-2 rounded-full bg-secondary group-hover:scale-125 transition-transform duration-300"></span></a><nav class="hidden lg:flex items-center gap-space-md" data-active-classes="text-primary font-semibold bg-surface-container/60 rounded-lg px-3 py-1.5"><a aria-current="page" class="transition-colors text-primary font-semibold bg-surface-container/60 rounded-lg px-3 py-1.5" data-path="al-fikra" href="#">الفكرة</a><a class="px-2.5 py-1.5 text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md" data-path="al-mushkila" href="#">المشكلة</a><a class="px-2.5 py-1.5 text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md" data-path="kayfa-taamal" href="#">كيف تعمل</a><a class="px-2.5 py-1.5 text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md" data-path="al-momyazat" href="#">الميزات</a><a class="px-2.5 py-1.5 text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md" data-path="qisas-al-hayy" href="#">قصص الحي</a><a class="px-2.5 py-1.5 text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md" data-path="al-asilah-al-shaiah" href="#">الأسئلة الشائعة</a></nav></div><div class="flex items-center gap-space-md"><a class="inline-flex items-center justify-center bg-primary text-on-primary font-label-md text-label-md px-space-md py-2.5 rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all duration-200 shadow-[0_4px_16px_-4px_rgba(38,66,40,0.18)]" data-path="sajjil-ihtimamaka" href="#">سجّل اهتمامك</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface"><div class="flex flex-col w-full">
+<!-- 1. Top Thin Micro Ablaq Hairline Stripe -->
+<div class="w-full h-[3px] bg-repeat-x flex" style="background: repeating-linear-gradient(90deg, #1e1711 0px, #1e1711 14px, #f1ede7 14px, #f1ede7 28px);"></div>
+<!-- 2. Hero Editorial Spread -->
+<section class="w-full bg-surface pt-12 md:pt-20 pb-16 md:pb-24">
+<div class="max-w-[1200px] mx-auto px-margin">
+<!-- Top Meta Badge -->
+<div class="flex items-center gap-2 mb-6">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm tracking-wider text-on-surface-variant font-medium">دمشق • فكرة قيد الدراسة والتأسيس</span>
+<span class="mx-2 text-outline-variant font-light">|</span>
+<span class="font-label-sm text-label-sm text-tertiary">مشروع غداء دمشقي مستقل</span>
+</div>
+<!-- Main Headline Spread -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
+<div class="lg:col-span-8">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight font-bold leading-tight">
+            طعم البيت، بموعد الغدا.
+          </h1>
+</div>
+<div class="lg:col-span-4 flex flex-col gap-5">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+            غداء بيتي ساخن من مطابخ بيوت مختارة بدمشق، لحد باب المكتب أو البيت. أكلة اليوم معروفة مسبقاً، وسعر واحد واضح.
+          </p>
+<div class="flex items-center flex-wrap gap-4 pt-1">
+<a class="inline-flex items-center justify-center bg-primary text-on-primary font-label-lg text-label-lg px-7 py-3 rounded-lg hover:bg-primary-container transition-all duration-200" href="#register">
+              سجّل اهتمامك
+            </a>
+<a class="inline-flex items-center justify-center bg-surface text-tertiary font-label-lg text-label-lg px-6 py-3 rounded-lg hover:bg-surface-container transition-colors" href="#how-it-works">
+              كيف بتمشي الأمور
+            </a>
+</div>
+</div>
+</div>
+<!-- Hero Visuals: Broad editorial spread with arched kitchen inset -->
+<div class="relative w-full mt-4">
+<div class="relative rounded-2xl overflow-hidden bg-surface-container-high h-[360px] md:h-[520px] w-full">
+<img class="w-full h-full object-cover" data-alt="An expansive, authentic Syrian home lunch feast spread photographed from an overhead editorial angle. Generous ceramic bowls containing slow-cooked seasonal stew, fluffy vermicelli rice with toasted pine nuts, fresh Damascus tabouleh with mint and lemon, freshly baked flatbread, and Damascus turnip pickles. Warm gentle sunlight filtering through an old courtyard window with muted olive, warm terracotta, and warm stone colors in high-end Kinfolk editorial magazine style." src="img/p0.jpg">
+<!-- Arched Cook Portrait Inset -->
+<div class="absolute bottom-6 left-6 md:bottom-10 md:left-10 w-44 md:w-56 overflow-hidden bg-surface rounded-t-full rounded-b-2xl p-2 hidden sm:block">
+<div class="w-full h-52 md:h-64 rounded-t-full rounded-b-xl overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="An authentic, warm Syrian mother and home cook smiling gently in a traditional bright stone Damascus kitchen. Soft natural morning light, rustic ceramic bowls in the background, steam gently rising from a pot, dressed in modest comfortable home attire, dignified, calm, artisanal documentary style photography." src="img/p1.jpg">
+</div>
+<div class="pt-2 pb-1 text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium block">صورة توضيحية</span>
+</div>
+</div>
+</div>
+<!-- Disclaimers / Photo note -->
+<div class="mt-3 flex justify-between items-center text-outline">
+<p class="font-body-sm text-body-sm text-on-surface-variant">صورة توضيحية، مو من مطبخ طبخة</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant hidden md:inline">وجبة متقنة واحدة يومياً • دمشق ٢٠٢٦</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Fine Geometric Divider -->
+<div class="max-w-[1200px] mx-auto w-full px-margin">
+<div class="w-full h-px bg-outline-variant/30 flex items-center justify-center">
+<span class="bg-surface px-4 text-secondary text-xs">✦</span>
+</div>
+</div>
+<!-- 3. Editorial Statement -->
+<section class="w-full py-16 md:py-24 bg-surface" id="al-fikra">
+<div class="max-w-[960px] mx-auto px-margin text-center">
+<span class="font-label-sm text-label-sm text-secondary font-medium tracking-widest block mb-4">جوهر المفهوم</span>
+<blockquote class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface font-semibold leading-relaxed">
+        «طبخة ليست منصة إعلانات أو سوقاً مفتوحاً لعشرات المطاعم؛ بل مشغّل غداء يومي لحيّ دمشقي واحد، يضمن وجبة واحدة متقنة يومياً بكميات محددة وطازجة.»
+      </blockquote>
+<div class="mt-6 flex items-center justify-center gap-3">
+<span class="w-8 h-px bg-outline-variant"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">منهجية المطبخ المحدود والتحضير الصباحي المتقن</span>
+<span class="w-8 h-px bg-outline-variant"></span>
+</div>
+</div>
+</section>
+<!-- Fine Divider -->
+<div class="max-w-[1200px] mx-auto w-full px-margin">
+<div class="w-full h-px bg-outline-variant/30"></div>
+</div>
+<!-- 4. The Dilemma (3 Editorial Columns) -->
+<section class="w-full py-16 md:py-24 bg-surface">
+<div class="max-w-[1200px] mx-auto px-margin">
+<div class="mb-12">
+<span class="font-label-sm text-label-sm text-secondary font-medium block mb-2">واقع الغداء اليومي في الشام</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold">المشكلة التي نسعى لحلها</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+<!-- Col 1 -->
+<div class="flex flex-col gap-3">
+<span class="font-headline-md text-headline-md text-secondary font-bold">٠١</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">الطبخ اليومي مرهق</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            بين ساعات الدوام الطويلة والالتزامات العائلية والمواصلات، تحضير وجبة بيتية كاملة يومياً صار حملاً ثقيلاً يستنزف المساء والصباح.
+          </p>
+</div>
+<!-- Col 2 -->
+<div class="flex flex-col gap-3">
+<span class="font-headline-md text-headline-md text-secondary font-bold">٠٢</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">المطاعم مكلفة وبلا نفس بيتي</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            الاعتماد على وجبات المطاعم السريعة يرهق الميزانية الشهرية على نحو غير مستدام، وفوق ذلك يفتقد تماماً لنظافة ونَفَس وقيمة طعام البيت الصحي.
+          </p>
+</div>
+<!-- Col 3 -->
+<div class="flex flex-col gap-3">
+<span class="font-headline-md text-headline-md text-secondary font-bold">٠٣</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">فوضى المجموعات والصفحات</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            الطبخ المنزلي مبعثر حالياً عبر مجموعات المحادثات وصفحات التواصل الاجتماعي، بدون أي تنظيم للمواعيد، أو ثبات بالجودة، أو التزام بأسعار واضحة.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Fine Divider -->
+<div class="max-w-[1200px] mx-auto w-full px-margin">
+<div class="w-full h-px bg-outline-variant/30"></div>
+</div>
+<!-- 5. How It Works (4 Steps) -->
+<section class="w-full py-16 md:py-24 bg-surface" id="how-it-works">
+<div class="max-w-[1200px] mx-auto px-margin">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+<div>
+<span class="font-label-sm text-label-sm text-secondary font-medium block mb-2">الدورة التشغيلية</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold">كيف بتمشي الأمور؟</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">
+          نموذج انسيابي يعتمد الطلب المسبق لتلافي الهدر، وتنسيق التوصيل المجمّع في أوقات الذروة.
+        </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Step 1 -->
+<div class="flex flex-col gap-3">
+<span class="font-display-lg text-display-lg text-secondary font-bold leading-none">٠١</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-2">اختيار من القائمة الأسبوعية</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            منيو محدد وثابت يعلن عنه أسبوعياً، أكلة رئيسية واحدة مختارة ومتقنة لكل مطبخ يومياً.
+          </p>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col gap-3">
+<span class="font-display-lg text-display-lg text-secondary font-bold leading-none">٠٢</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-2">الطلب حتى منتصف الليل</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            يُقفل باب الطلبات في الليلة السابقة، حتى تشتري الطباخة الخضار والمكونات طازجة صباحاً.
+          </p>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col gap-3">
+<span class="font-display-lg text-display-lg text-secondary font-bold leading-none">٠٣</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-2">الطبخ صباحاً بالكمية الدقيقة</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            تطهو الطباخة صباحاً حصراً بالعدد المطلوب للمشتركين فقط، بلا تخزين وبلا أي هدر في الطعام.
+          </p>
+</div>
+<!-- Step 4 -->
+<div class="flex flex-col gap-3">
+<span class="font-display-lg text-display-lg text-secondary font-bold leading-none">٠٤</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-2">الوصول بين ١ و ٢ ظهراً</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            توصيل جماعي منظم ومحكم العزل الحراري بنافذة موحدة تصل مباشرة إلى باب مكتبك أو منزلك.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Fine Divider -->
+<div class="max-w-[1200px] mx-auto w-full px-margin">
+<div class="w-full h-px bg-outline-variant/30"></div>
+</div>
+<!-- 6. Planned Features (8 Items) -->
+<section class="w-full py-16 md:py-24 bg-surface-container-low">
+<div class="max-w-[1200px] mx-auto px-margin">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full mb-3">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ميزات مخططة • غير مفعلة حالياً</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold">بنية تجربة المشترك</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">
+          تفاصيل نطورها بعناية لتجعل استلام غدائك اليومي تجربة مريحة تخلو تماماً من المتابعات المرهقة.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+<!-- Feature 1 -->
+<div class="py-4 border-b border-outline-variant/20 flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-[22px] mt-0.5">touch_app</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold">طلب بخطوتين</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">تأكيد الوجبة بدون تعقيدات سلة التسوق المتعددة أو الخطوات الطويلة غير الضرورية.</p>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="py-4 border-b border-outline-variant/20 flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-[22px] mt-0.5">menu_book</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold">قائمة أسبوعية متجددة</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">طبخات دمشقية أصيلة تتغير أسبوعياً بمكونات الموسم الطازجة دون تكرار ممل.</p>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="py-4 border-b border-outline-variant/20 flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-[22px] mt-0.5">schedule</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold">توصيل بموعد موحد ١–٢ ظهراً</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">توفير لوقتك وتجميع مسارات السائقين لضمان وصول الوجبة في ذروة سخونتها.</p>
+</div>
+</div>
+<!-- Feature 4 -->
+<div class="py-4 border-b border-outline-variant/20 flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-[22px] mt-0.5">tune</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold">ذاكرة الحساسية والتذوق</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">حفظ تفضيلات الملح، الحساسية تجاه المكسرات، أو نوع الزيت المفضل لديك للمستقبل.</p>
+</div>
+</div>
+<!-- Feature 5 -->
+<div class="py-4 border-b border-outline-variant/20 flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-[22px] mt-0.5">calendar_month</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold">خطة أسبوعية ٣-٥ أيام</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">مرونة تامة للدوام المكتبي أو العائلي مع إمكانية التخطي أو الإيقاف المؤقت بسهولة.</p>
+</div>
+</div>
+<!-- Feature 6 -->
+<div class="py-4 border-b border-outline-variant/20 flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-[22px] mt-0.5">receipt_long</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold">سعر واحد واضح</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">تسعيرة شاملة لكل التفاصيل بدون رسوم خدمة مخفية أو إضافات فجائية عند الدفع.</p>
+</div>
+</div>
+<!-- Feature 7 -->
+<div class="py-4 border-b border-outline-variant/20 flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-[22px] mt-0.5">verified_user</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold">مطابخ مختارة ومفحوصة</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">معاينة شخصية للنظافة وجودة المكونات واشتراطات التحضير قبل قبول أي مطبخ.</p>
+</div>
+</div>
+<!-- Feature 8 -->
+<div class="py-4 border-b border-outline-variant/20 flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-[22px] mt-0.5">assignment_return</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold">استرداد عند الخلل الحقيقي</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">سياسة تعويض وحل سريع معلنة بشفافية في حال حدوث أي تقصير في المعايير.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Fine Divider -->
+<div class="max-w-[1200px] mx-auto w-full px-margin">
+<div class="w-full h-px bg-outline-variant/30"></div>
+</div>
+<!-- 7. Community Stories (3 Editorial Photo Stories) -->
+<section class="w-full py-16 md:py-24 bg-surface" id="stories">
+<div class="max-w-[1200px] mx-auto px-margin">
+<div class="mb-14">
+<span class="font-label-sm text-label-sm text-secondary font-medium block mb-2">قصص الحي والناس</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold">لمن تُطبخ هذه الوجبات؟</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Story 1: Families -->
+<article class="flex flex-col">
+<div class="w-full h-80 rounded-xl overflow-hidden bg-surface-container mb-6">
+<img class="w-full h-full object-cover" data-alt="A warm Syrian family sitting together around a rustic wooden table in a classic Damascus apartment. Soft daylight, shared authentic meal, relaxed peaceful atmosphere, documentary editorial photography with warm cream and olive tones." src="img/p2.jpg">
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-medium mb-1">البيوت الشامية</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-3">العائلات والبيوت</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            أكل بيتي حقيقي وموثوق يخفف عن العائلة عبء الطبخ بعد ساعات العمل والمدارس الطويلة، ويعيد متعة التجمع على سفرة متكاملة ودافئة يومياً.
+          </p>
+</article>
+<!-- Story 2: Offices -->
+<article class="flex flex-col">
+<div class="w-full h-80 rounded-xl overflow-hidden bg-surface-container mb-6">
+<img class="w-full h-full object-cover" data-alt="A contemporary creative office in Damascus during lunch break. Colleagues gathered quietly around a table enjoying authentic freshly plated home cooked food from stoneware bowls, dignified, modern professional atmosphere, soft natural lighting." src="img/p3.jpg">
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-medium mb-1">فرق العمل</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-3">الموظفون والمكاتب</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            استراحة غداء هادئة بوجبة دافئة ومغذية تجمع زملاء العمل، بعيداً عن ثقل الوجبات السريعة وخمول ما بعد الظهيرة الذي يعطل الإنتاجية.
+          </p>
+</article>
+<!-- Story 3: Cooks -->
+<article class="flex flex-col">
+<div class="w-full h-80 rounded-xl overflow-hidden bg-surface-container mb-6">
+<img class="w-full h-full object-cover" data-alt="Detail of an experienced Syrian home cook carefully garnishing a freshly cooked dish with roasted nuts and chopped parsley in a warm kitchen. Sunlight highlighting the craftsmanship and care of traditional home cooking, Kinfolk food magazine style." src="img/p4.jpg">
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-medium mb-1">صانعات الطعم</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-3">طباخات وطباخو البيوت</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            تمكين مهارات الطبخ المنزلي المتوارثة بدخل عادل ومستقر من داخل المنزل، مع تكفل منصة طبخة الكامل بإدارة الطلبات، التغليف، والتوصيل.
+          </p>
+</article>
+</div>
+</div>
+</section>
+<!-- Fine Divider -->
+<div class="max-w-[1200px] mx-auto w-full px-margin">
+<div class="w-full h-px bg-outline-variant/30"></div>
+</div>
+<!-- 8. App Concept (4 Editorial Minimalist Mockup Frames) -->
+<section class="w-full py-16 md:py-24 bg-surface-container-low">
+<div class="max-w-[1200px] mx-auto px-margin">
+<div class="text-center max-w-xl mx-auto mb-14">
+<span class="font-label-sm text-label-sm text-secondary font-medium block mb-2">رؤية الواجهة</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold">تصور التطبيق المخطط له</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+          تصميم مبدئي توضيحي للتطبيق المخطط له، لا يوجد تطبيق قائم حالياً
+        </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Mockup 1: Weekly Menu -->
+<div class="bg-surface rounded-2xl p-4 border border-outline-variant/30 flex flex-col justify-between">
+<div class="pt-2 pb-4 border-b border-outline-variant/20 flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm">
+<span>منيو الأسبوع</span>
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+</div>
+<div class="py-6 flex flex-col gap-3">
+<div class="bg-surface-container-low p-3 rounded-lg border-r-2 border-primary">
+<span class="font-label-sm text-label-sm text-primary font-semibold block">الأحد</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium block">شاكرية مع رز بالشعيرية</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1 block">مطبخ أم مازن • الميدان</span>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border-r-2 border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">الإثنين</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium block">ملوخية ورق دمشقية ورز</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1 block">مطبخ الروضة</span>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border-r-2 border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">الثلاثاء</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium block">كبة لبنية وسلطة خضرا</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1 block">مطبخ ساروجة</span>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/20 text-center">
+<span class="font-label-sm text-label-sm text-tertiary">شاشة القائمة الأسبوعية</span>
+</div>
+</div>
+<!-- Mockup 2: Confirm Order -->
+<div class="bg-surface rounded-2xl p-4 border border-outline-variant/30 flex flex-col justify-between">
+<div class="pt-2 pb-4 border-b border-outline-variant/20 flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm">
+<span>تأكيد الغداء</span>
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+</div>
+<div class="py-6 flex flex-col gap-4">
+<div class="text-center py-2">
+<span class="font-label-sm text-label-sm text-secondary font-medium">وجبة الغد المقررة</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">شاكرية باللحم البلدي</h4>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg flex flex-col gap-2 font-body-sm text-body-sm">
+<div class="flex justify-between text-on-surface-variant">
+<span>العدد:</span>
+<span class="font-medium text-on-surface">١ وجبة كاملة</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>الموعد:</span>
+<span class="font-medium text-on-surface">١:١٥ - ١:٤٥ ظهراً</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>الموقع:</span>
+<span class="font-medium text-on-surface">شارع بغداد • مكتب</span>
+</div>
+</div>
+<div class="bg-primary text-on-primary py-2.5 rounded-lg text-center font-label-md text-label-md">
+              تأكيد بلمسة واحدة
+            </div>
+</div>
+<div class="pt-3 border-t border-outline-variant/20 text-center">
+<span class="font-label-sm text-label-sm text-tertiary">شاشة تأكيد الطلب</span>
+</div>
+</div>
+<!-- Mockup 3: Delivery Window -->
+<div class="bg-surface rounded-2xl p-4 border border-outline-variant/30 flex flex-col justify-between">
+<div class="pt-2 pb-4 border-b border-outline-variant/20 flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm">
+<span>نافذة التسليم</span>
+<span class="material-symbols-outlined text-[16px]">local_shipping</span>
+</div>
+<div class="py-6 flex flex-col gap-4">
+<div class="flex flex-col items-center justify-center py-3 bg-surface-container-low rounded-xl">
+<span class="font-label-sm text-label-sm text-secondary font-medium">الوقت المقدر للوصول</span>
+<span class="font-display-lg text-display-lg font-bold text-on-surface leading-tight mt-1">١:٢٥</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ضمن نافذة ١:٠٠ - ٢:٠٠ ظهراً</span>
+</div>
+<div class="flex items-center gap-3 px-2">
+<span class="w-3 h-3 rounded-full bg-primary animate-pulse"></span>
+<p class="font-body-sm text-body-sm text-on-surface">الناقل في مسار التوصيل المجمّع بحيك</p>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/20 text-center">
+<span class="font-label-sm text-label-sm text-tertiary">شاشة نافذة التوصيل</span>
+</div>
+</div>
+<!-- Mockup 4: Cook Dashboard -->
+<div class="bg-surface rounded-2xl p-4 border border-outline-variant/30 flex flex-col justify-between">
+<div class="pt-2 pb-4 border-b border-outline-variant/20 flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm">
+<span>لوحة المطبخ</span>
+<span class="material-symbols-outlined text-[16px]">skillet</span>
+</div>
+<div class="py-6 flex flex-col gap-3 font-body-sm text-body-sm">
+<div class="bg-surface-container-low p-3 rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">وجبات اليوم المطلوبة</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary block mt-0.5">١٤ وجبة مكتملة</span>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">موعد تسليم الناقل</span>
+<span class="font-headline-sm text-headline-sm font-bold text-secondary block mt-0.5">١٢:٣٠ ظهراً</span>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">حالة الطلبات</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold block mt-0.5">مقفلة من منتصف الليل</span>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/20 text-center">
+<span class="font-label-sm text-label-sm text-tertiary">لوحة الطباخة المنظمة</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Fine Divider -->
+<div class="max-w-[1200px] mx-auto w-full px-margin">
+<div class="w-full h-px bg-outline-variant/30"></div>
+</div>
+<!-- 9. Transparent Price Breakdown (Invoice Style) -->
+<section class="w-full py-16 md:py-24 bg-surface">
+<div class="max-w-[760px] mx-auto px-margin">
+<div class="text-center mb-10">
+<span class="font-label-sm text-label-sm text-secondary font-medium block mb-2">شفافية كاملة</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold">مثال التسعير الثابت</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+          نؤمن بأن الثقة تبدأ من معرفة أين يذهب كل قرش تدفعه في وجبتك اليومية.
+        </p>
+</div>
+<!-- Minimalist Invoice Card -->
+<div class="border border-outline-variant/40 rounded-xl p-6 md:p-8 bg-surface-container-low">
+<div class="flex justify-between items-center pb-4 border-b border-outline-variant/30">
+<span class="font-label-md text-label-md text-on-surface font-semibold">بند التكلفة للوجبة الواحدة</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">القيمة التقديرية</span>
+</div>
+<div class="divide-y divide-outline-variant/20">
+<div class="py-3.5 flex justify-between items-center">
+<div>
+<span class="font-body-md text-body-md text-on-surface font-medium block">تكلفة المكونات الطازجة</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">لحوم، خضار الموسم، حبوب، زيوت نوع أول</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">١٨,٠٠٠ ل.س</span>
+</div>
+<div class="py-3.5 flex justify-between items-center">
+<div>
+<span class="font-body-md text-body-md text-on-surface font-medium block">جهد الطباخة والتحضير المنزلي</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">عائد مباشر وعادل لمهارة وساعات عمل الطبخ</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">٦,٠٠٠ ل.س</span>
+</div>
+<div class="py-3.5 flex justify-between items-center">
+<div>
+<span class="font-body-md text-body-md text-on-surface font-medium block">الضريبة والرسوم والتشغيل</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">التغليف الصحي العازل والتنسيق التقني</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">٣,٠٠٠ ل.س</span>
+</div>
+<div class="py-3.5 flex justify-between items-center">
+<div>
+<span class="font-body-md text-body-md text-on-surface font-medium block">التوصيل المجمّع</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">أجور النقل ضمن النافذة المحددة للحي</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">٣,٠٠٠ ل.س</span>
+</div>
+</div>
+<div class="pt-5 mt-4 border-t-2 border-primary/20 flex justify-between items-center">
+<div>
+<span class="font-headline-sm text-headline-sm text-primary font-bold block">الإجمالي التوضيحي للوجبة</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">وجبة كاملة مشبعة مع الملحقات</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-primary font-bold">٣٠,٠٠٠ ل.س</span>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-center text-on-surface-variant mt-4">
+        * أرقام توضيحية لشرح الآلية، وليست أسعاراً نهائية معتمدة.
+      </p>
+</div>
+</section>
+<!-- Fine Divider -->
+<div class="max-w-[1200px] mx-auto w-full px-margin">
+<div class="w-full h-px bg-outline-variant/30"></div>
+</div>
+<!-- 10. Trust & Standards (Subdued Deep Olive Box) -->
+<section class="w-full py-16 bg-surface">
+<div class="max-w-[960px] mx-auto px-margin">
+<div class="bg-primary-container text-on-primary-container rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-start gap-6">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary text-[24px]">verified</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="font-headline-sm text-headline-sm text-surface-bright font-bold">سلامة الغذاء والترخيص قبل أي انطلاقة</h3>
+<p class="font-body-md text-body-md text-on-primary-container/90 leading-relaxed">
+            تخضع جميع المطابخ المرشحة لمعاينة ميدانية دقيقة قبل التشغيل، والالتزام بالقوانين الصحية والاشتراطات الرسمية شرط مسبق لأي تشغيل فعلي. لا ندعي وجود موافقات رسمية حالياً، فالمشروع قيد الإعداد القانوني والدراسة التنظيمية.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Fine Divider -->
+<div class="max-w-[1200px] mx-auto w-full px-margin">
+<div class="w-full h-px bg-outline-variant/30"></div>
+</div>
+<!-- 11. FAQ (Clean Accordion Hairline Style) -->
+<section class="w-full py-16 md:py-24 bg-surface">
+<div class="max-w-[800px] mx-auto px-margin">
+<div class="mb-12 text-center">
+<span class="font-label-sm text-label-sm text-secondary font-medium block mb-2">إجابات واضحة</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold">الأسئلة الشائعة</h2>
+</div>
+<div class="divide-y divide-outline-variant/20 border-y border-outline-variant/30" id="faq-container">
+<!-- Q1 -->
+<details class="group py-5 transition-all">
+<summary class="flex justify-between items-center cursor-pointer list-none">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold group-open:text-primary transition-colors">هل الخدمة شغالة حالياً؟</span>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform duration-200">keyboard_arrow_down</span>
+</summary>
+<div class="pt-4 pr-1 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            لا، المشروع حالياً في مرحلة الدراسة الميدانية والتأسيس وتجميع بيانات المهتمين؛ ولا توجد طلبات تشغيلية أو تحصيل مالي في الوقت الراهن.
+          </div>
+</details>
+<!-- Q2 -->
+<details class="group py-5 transition-all">
+<summary class="flex justify-between items-center cursor-pointer list-none">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold group-open:text-primary transition-colors">بأي أحياء رح تبدأ الخدمة؟</span>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform duration-200">keyboard_arrow_down</span>
+</summary>
+<div class="pt-4 pr-1 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            سنبدأ بنطاق تجريبي ضيق في حيّ واحد أو حيين يتركز فيهما الطلب (مثل كفرسوسة، الشعلان، أو المزة)، لضمان جودة الأكل وسرعة التوصيل قبل التوسع لأحياء دمشق الأخرى.
+          </div>
+</details>
+<!-- Q3 -->
+<details class="group py-5 transition-all">
+<summary class="flex justify-between items-center cursor-pointer list-none">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold group-open:text-primary transition-colors">كيف بيتم اختيار وفحص المطابخ؟</span>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform duration-200">keyboard_arrow_down</span>
+</summary>
+<div class="pt-4 pr-1 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            يتم ذلك عبر زيارات ميدانية من قبل فريقنا لمعاينة نظافة أدوات المطبخ، ومصادر التبريد، وجودة المكونات المستخدمة، ومطابقة الشروط الصحية العامة قبل اعتماد أي مطبخ منزلي.
+          </div>
+</details>
+<!-- Q4 -->
+<details class="group py-5 transition-all">
+<summary class="flex justify-between items-center cursor-pointer list-none">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold group-open:text-primary transition-colors">متى بيوصل الغداء؟</span>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform duration-200">keyboard_arrow_down</span>
+</summary>
+<div class="pt-4 pr-1 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            يصل الغداء حصراً ضمن نافذة موحدة بين الساعة ١:٠٠ ظهراً و ٢:٠٠ بعد الظهر، وهو الموعد الذي تخرج فيه الوجبات دافئة وطازجة من الموقد مباشرة.
+          </div>
+</details>
+<!-- Q5 -->
+<details class="group py-5 transition-all">
+<summary class="flex justify-between items-center cursor-pointer list-none">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold group-open:text-primary transition-colors">هل في وجبة تجريبية قبل الاشتراك؟</span>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform duration-200">keyboard_arrow_down</span>
+</summary>
+<div class="pt-4 pr-1 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            نعم، سيكون بإمكان المشتركين الجدد تجربة وجبة يوم واحد بدون أي التزام مسبق باشتراك أسبوعي أو شهري لاختبار الطعم والخدمة.
+          </div>
+</details>
+<!-- Q6 -->
+<details class="group py-5 transition-all">
+<summary class="flex justify-between items-center cursor-pointer list-none">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold group-open:text-primary transition-colors">ماذا لو كان لدي حساسية من مكون معين؟</span>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform duration-200">keyboard_arrow_down</span>
+</summary>
+<div class="pt-4 pr-1 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            تحتوي واجهة الطلب على تفاصيل واضحة لجميع المكونات المحتملة للحساسية (مثل المكسرات، الجلوتين، أو مشتقات الألبان)، مع إمكانية تدوين ملاحظات خاصة للمطبخ.
+          </div>
+</details>
+<!-- Q7 -->
+<details class="group py-5 transition-all">
+<summary class="flex justify-between items-center cursor-pointer list-none">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold group-open:text-primary transition-colors">كيف بتسجل الطباخة لتبدأ الطبخ؟</span>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform duration-200">keyboard_arrow_down</span>
+</summary>
+<div class="pt-4 pr-1 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            يمكن لأي طباخة منزلية تسجيل رغبتها عبر زر "طباخ/ة بيت" أدناه، وسنقوم بالتواصل لتحديد موعد زيارة المعاينة الميدانية وتجربة عينات الطبخ فور اكتمال التجهيز.
+          </div>
+</details>
+<!-- Q8 -->
+<details class="group py-5 transition-all">
+<summary class="flex justify-between items-center cursor-pointer list-none">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold group-open:text-primary transition-colors">هل الأسعار المعروضة نهائية؟</span>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform duration-200">keyboard_arrow_down</span>
+</summary>
+<div class="pt-4 pr-1 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            الأسعار المعروضة هي أمثلة تقديرية لشرح النموذج المالي وستتم مراجعتها بما يتطابق مع تكاليف المواد الأولية وقت الإطلاق الرسمي للخدمة.
+          </div>
+</details>
+</div>
+</div>
+</section>
+<!-- Fine Divider -->
+<div class="max-w-[1200px] mx-auto w-full px-margin">
+<div class="w-full h-px bg-outline-variant/30"></div>
+</div>
+<!-- 12. Editorial Registration Section (Footer CTA) -->
+<section class="w-full py-20 md:py-28 bg-surface-container-low" id="register">
+<div class="max-w-[840px] mx-auto px-margin text-center">
+<span class="font-label-sm text-label-sm text-secondary font-medium tracking-widest block mb-3">خطوة نحو البداية</span>
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface font-bold mb-4">سجّل اهتمامك</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto mb-10 leading-relaxed">
+        شاركنا اهتمامك بالمشروع لنعلمك فور بدء التجارب الميدانية في حيك، وكن من أوائل الذين يتذوقون تجربة طبخة.
+      </p>
+<!-- 3 Refined CTA Buttons -->
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+<a class="w-full sm:w-auto inline-flex items-center justify-center bg-primary text-on-primary font-label-lg text-label-lg px-8 py-3.5 rounded-lg hover:bg-primary-container transition-colors" href="mailto:contact@asad-allah.com?subject=اهتمام موظف / مكتب - مشروع طبخة">
+          موظف / مكتب
+        </a>
+<a class="w-full sm:w-auto inline-flex items-center justify-center bg-surface-container-highest text-on-surface font-label-lg text-label-lg px-8 py-3.5 rounded-lg hover:bg-surface-variant transition-colors" href="mailto:contact@asad-allah.com?subject=اهتمام عائلة - مشروع طبخة">
+          عيلة
+        </a>
+<a class="w-full sm:w-auto inline-flex items-center justify-center bg-secondary text-on-secondary font-label-lg text-label-lg px-8 py-3.5 rounded-lg hover:bg-on-secondary-container transition-colors" href="mailto:contact@asad-allah.com?subject=اهتمام طباخ/ة بيت - مشروع طبخة">
+          طباخ/ة بيت
+        </a>
+</div>
+<!-- Contact Metadata -->
+<div class="flex items-center justify-center gap-2 font-label-md text-label-md text-on-surface-variant pb-8 border-b border-outline-variant/30 max-w-md mx-auto">
+<span class="font-body-md text-body-md text-on-surface select-all">contact@asad-allah.com</span>
+<span>•</span>
+<span>دمشق، سوريا</span>
+</div>
+<!-- Transparency Editorial Notes -->
+<div class="mt-8 flex flex-col gap-2 max-w-xl mx-auto text-center font-body-sm text-body-sm text-outline">
+<p>بكل شفافية: المشروع فكرة قيد الدراسة الميدانية والتأسيس، ولا توجد إيرادات أو زبائن مسجلون حتى الآن.</p>
+<p>الصور في هذه الصفحة توضيحية، وليست من مطابخ طبخة الفعلية.</p>
+<p class="pt-4 text-on-surface-variant/70 font-label-sm text-label-sm">
+          طبخة مشروع قيد الدراسة والتأسيس، دون عملاء فعليين أو عوائد حتى الآن. جميع الحقوق محفوظة ٢٠٢٦.
+        </p>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface-container-low border-t border-outline-variant/30 py-space-xl"><div class="max-w-[1200px] mx-auto px-margin"><div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg pb-space-lg border-b border-outline-variant/20"><div class="md:col-span-5 flex flex-col gap-space-sm"><div class="flex items-baseline gap-1"><span class="font-headline-sm text-headline-sm text-on-surface font-bold">طبخة</span><span class="inline-block w-1.5 h-1.5 rounded-full bg-secondary"></span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm leading-relaxed">خدمة اشتراك غداء منزلي أصيل في أحياء دمشق. طعام بيت يُطهى بعناية الصباح ويصل مكتبك أو دارك طازجاً، دافئاً، كأنه من يد العائلة.</p></div><div class="md:col-span-4 flex flex-col gap-space-xs"><span class="font-label-md text-label-md text-on-surface font-semibold mb-1">أقسام المجلة والمنصة</span><nav class="flex flex-col gap-1.5" data-active-classes="text-primary font-semibold"><a aria-current="page" class="transition-colors text-primary font-semibold" data-path="al-fikra" href="#">الفكرة وقيم التجربة</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="kayfa-taamal" href="#">كيف تعمل الاشتراكات</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="qisas-al-hayy" href="#">قصص مطابخ الشام</a></nav></div><div class="md:col-span-3 flex flex-col gap-space-xs"><span class="font-label-md text-label-md text-on-surface font-semibold mb-1">التواصل والانضمام</span><p class="font-body-sm text-body-sm text-on-surface-variant">دمشق، سوريا</p><a class="font-label-sm text-label-sm text-secondary hover:text-on-surface-variant transition-colors pt-2" data-path="sajjil-ihtimamaka" href="#">الانضمام لقائمة الانتظار الأولية ←</a></div></div><div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm font-label-sm text-label-sm text-on-surface-variant"><p>© 2026 طبخة. جميع الحقوق محفوظة لأحياء دمشق ومطابخها الأصيلة.</p><div class="flex items-center gap-space-md"><span class="text-outline">من الموقد الشامي إلى مائدتك</span></div></div></div></footer>
+<div id="stitch-agent-cursor" data-stitch-injected="" style="left: -40px; top: -40px; display: none;">
+  <svg class="cursor-pointer" width="20" height="20" viewBox="0 0 34 34" fill="none">
+    <path d="M15.0624 32.3549L5.16251 5.48544L32.0324 15.3848L19.3046 19.6276L15.0624 32.3549Z" fill="#7168f6"></path>
+    <path d="M4.80877 5.13207C4.94657 4.99427 5.15206 4.94886 5.33496 5.01606L32.205 14.9156C32.4041 14.9889 32.5354 15.1799 32.5323 15.392C32.529 15.6043 32.392 15.7924 32.1905 15.8595L19.6994 20.0227L15.5369 32.5131C15.4697 32.7145 15.2824 32.8509 15.0701 32.8542C14.8578 32.8575 14.6664 32.7268 14.5929 32.5276L4.69276 5.65826L4.67343 5.5892C4.63863 5.42535 4.68814 5.25283 4.80877 5.13207Z" stroke="rgba(255,255,255,0.15)" stroke-linejoin="round"></path>
+  </svg>
+  <svg class="cursor-text" width="20" height="28" viewBox="0 0 20 28" fill="none">
+    <path d="M6 2h8M6 26h8M10 2v24" stroke="#7168f6" stroke-width="2.5" stroke-linecap="round"></path>
+  </svg>
+  <svg class="cursor-paint" width="24" height="24" viewBox="0 0 24 24" fill="none">
+    <path d="M18.5 1.5c.8-.8 2.1-.8 2.8 0 .8.8.8 2.1 0 2.8L11 14.5l-3.5 1 1-3.5L18.5 1.5z" fill="#7168f6" stroke="#4f44e1" stroke-width="1" stroke-linejoin="round"></path>
+    <path d="M7 14.5c-2 2-3.5 4-3.5 5.5 0 1.5 1 2.5 2.5 2.5 1.5 0 3.5-1.5 5.5-3.5" stroke="#7168f6" stroke-width="1.5" stroke-linecap="round"></path>
+    <path d="M4 20c-.5.5-1.2 1-2 1.2" stroke="#6056f0" stroke-width="1" stroke-linecap="round"></path>
+  </svg>
+  <svg id="stitch-cursor-label" width="28" height="14" viewBox="0 0 28 14" fill="none">
+    <rect width="28" height="14" rx="7" fill="#7168f6"></rect>
+    <circle cx="10.5" cy="7" r="1.8" fill="white"></circle>
+    <circle cx="17.5" cy="7" r="1.8" fill="white"></circle>
+  </svg>
+</div>
+</body><div data-stitch-injected="" style="position: fixed; inset: 0px; z-index: 2147483647; pointer-events: none; overflow: hidden; display: none;"><div style="position: absolute; pointer-events: none; display: none; box-sizing: border-box; border-style: solid; border-color: rgb(96, 86, 240); z-index: 1; border-radius: 4px;"></div><div style="position: absolute; pointer-events: none; display: none; box-sizing: border-box; border-style: solid; border-color: rgb(96, 86, 240); z-index: 2; border-radius: 4px;"></div><div style="position: absolute; pointer-events: none; display: none; box-sizing: border-box; border-style: solid; border-color: rgb(96, 86, 240); z-index: 1; border-radius: 4px;"></div><div style="position: absolute; pointer-events: none; display: none; box-sizing: border-box; border-style: solid; border-color: rgb(96, 86, 240); z-index: 2; border-radius: 4px;"></div></div></html>
